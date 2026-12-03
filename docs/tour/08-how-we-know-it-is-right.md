@@ -135,7 +135,7 @@ came out byte-identical.
 known answers), [`replication.py`](../../src/schwinger/replication.py) (the
 2016 curves), the [`tests/`](../../tests) folder, and
 [`scripts/09_verification_table.py`](../../scripts/09_verification_table.py).
-*In the thesis:* Section 3.2 and Table 2; the Statement on AI assistance.
+*In the thesis:* Section 3.2; the Statement on AI assistance.
 *Deeper:* [`docs/derivation.md`](../derivation.md) section 6 says what each
 check does and does not prove.
 

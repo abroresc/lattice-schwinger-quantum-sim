@@ -32,22 +32,24 @@
 \newpage
 
 \begin{abstract}
-Quantum computers can follow gauge theories in real time, where lattice Monte
-Carlo fails, but each result carries Trotter error from discrete time steps,
-shot noise from finitely many measurements, and hardware error. This thesis
-separates the three for the lattice Schwinger model, quantum electrodynamics in
-one dimension, on four sites and four simulated qubits, checking every stage
-against exact diagonalisation. At 1000 shots the Trotter error on the particle
-density falls below the shot noise at a step of 0.18 at $t = 3$. At that shot
-count the pair-production signal is lost once the two-qubit gate infidelity
-times the number of CX gates reaches about two at all three step sizes tried,
-and the best step grows with the gate error. The violation of charge
-conservation, measured without the exact answer, predicts that threshold with
-an optimistic bias of 10 to 17\,\% for depolarising noise and a larger one for
-dephasing on the gates, and misses it entirely for dephasing between time
-steps, the noise model fitted to the first experiment on this system. A
-sample-based Krylov method reaches a mean relative energy error of $10^{-3}$
-with 12 shots per circuit, or 15 with gate error.
+Quantum computers can follow gauge theories in real time, where classical
+lattice simulations fail, but every result carries three kinds of error: Trotter
+error from discrete time steps, shot noise from a finite number of measurements,
+and hardware error. This thesis separates the three for the lattice Schwinger
+model, quantum electrodynamics in one dimension, on four sites and four
+simulated qubits, and checks every stage against the exact solution. At 1000
+measurements the Trotter error on the particle density falls below the shot
+noise at a time step of 0.18 at $t = 3$. At that count the signal of pair
+production is lost once the error per two-qubit gate times the number of such
+gates reaches about two, at all three step sizes tried, and the best step grows
+with the gate error.
+The violation of charge conservation, measured without knowing the exact answer,
+predicts that threshold with an optimistic bias of 10 to 17\,\% for depolarising
+noise, less well for dephasing on the gates, and not at all for dephasing
+between time steps, the noise model fitted to the first experiment on this
+system. A sample-based method finds the ground-state energy to an expected
+relative error of $10^{-3}$ with 12 measurements per circuit, or 15 with gate
+error.
 \end{abstract}
 \newpage
 
@@ -64,29 +66,6 @@ I used AI tools to write the scaffolding of the code, to debug it
 way through the literature and to draft text. The derivations, the design of
 the numerical experiments and the analysis are mine. Every claim an AI tool
 made about a paper was checked against that paper.
-
-The checks built into the project caught errors in what the tools drafted, all
-corrected in this version. Two were in the code: a wrong guess about Qiskit's
-qubit order and an ill-conditioned step in the Ising-chain check. The third was
-a physics claim, that dephasing on the compiled gates is invisible to the
-charge diagnostic. Simulation showed this holds only for dephasing on the
-logical state (Section~\ref{sec:diagnostics}).
-
-A review of the draft then found statements that the numbers contradicted. Two
-test tolerances were quoted as measured residuals. The symmetry argument for
-Eq.~\eqref{eq:cp} claimed more than it proved, and the two components of $\psi$
-were described wrongly. The Hellmann--Feynman check was presented as stronger
-than it is, and the account of where the energy of the produced pairs comes
-from had it backwards.
-
-Checking every literature claim against its paper, before the Discussion was
-written, found four errors in the Introduction and Methods. Shaw \emph{et al.}'s
-bound adds the Trotter and gate biases linearly, not in quadrature. Rosanowski
-\emph{et al.}\ report energies on up to 20 qubits, not 30, and quote their gate
-fidelity rather than measure it. Halimeh and Hauke's penalty result had been
-quoted without its restriction to coherent errors. Reproducing the curves of
-Martinez \emph{et al.}\ found the last one: Methods had written the first-order
-step in reverse order.
 
 \clearpage
 \bibliographystyle{apsrev4-2}

@@ -20,6 +20,7 @@ something unverified.
 | Oct 20 | Introductory talk and research check-in. |
 | Nov 2 | Discussion, Conclusion and Abstract drafted; every statement about a paper checked against the paper, which corrected four claims. From the advisor's feedback: Fig. 2(a) of Martinez et al. reproduced, and the model solved exactly on up to 12 sites. |
 | Nov 17 | Final capstone talk. Thesis brought to full-draft form; this repository's tour, animations and state diagram added; a fresh run of the whole pipeline reproduced the Nov 2 log line for line. |
+| Dec 1 | At the advisor's request, the thesis shortened from about 9,400 to 6,500 words counting captions and tables, and rewritten for a reader outside quantum physics: four tables and two figures cut, specialist detail moved to this repository, every number unchanged. |
 | Late Nov, early Dec | Full draft, then the final draft. |
 
 ## Decisions that changed the plan

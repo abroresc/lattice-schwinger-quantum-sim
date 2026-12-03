@@ -76,7 +76,7 @@ per circuit, or 15 with gate error. [Chapter 7 →](docs/tour/07-ground-state-fr
 |---|---|
 | 2 minutes | This page, down to here |
 | 45 minutes | [The tour](docs/tour/README.md): nine short chapters from "why simulate empty space?" to "where this stops", built up from basic quantum mechanics, with the math in boxes you can open or skip |
-| An evening | [The thesis](thesis/main.pdf): about 8,000 words, 62 references |
+| An evening | [The thesis](thesis/main.pdf): about 6,500 words, 61 references |
 | A weekend | [`docs/derivation.md`](docs/derivation.md), the Hamiltonian derived from the continuum Lagrangian, and [`docs/error-budget.md`](docs/error-budget.md), the noise and error analysis in full |
 | Doubts about a number | Run the script that prints it (below), or [break the code on purpose](docs/tour/08-how-we-know-it-is-right.md#break-it-yourself) and watch the tests catch it |
 
@@ -219,7 +219,7 @@ logical state (thesis Section 3.6).
 
 A review of the draft then found statements that the numbers contradicted. Two
 test tolerances were quoted as measured residuals. The symmetry argument for
-CP (thesis Eq. 8) claimed more than it proved, and the two components of ψ were
+CP (thesis Eq. 6) claimed more than it proved, and the two components of ψ were
 described wrongly. The Hellmann-Feynman check was presented as stronger than it
 is, and the account of where the energy of the produced pairs comes from had it
 backwards.
