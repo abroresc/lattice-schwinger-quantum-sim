@@ -74,7 +74,7 @@ Topics 1 to 5 combine into the object the rest of the project works on: a
 16-by-16 matrix written as a sum of 14 Pauli strings.
 
 - In this repository: `derivation.md` sections 5 and 6;
-  `scripts/03_schwinger_spectrum.py` prints the table.
+  `scripts/03_schwinger_spectrum.py` prints the table; thesis Table 1.
 
 ## 7. Trotter product formulas
 

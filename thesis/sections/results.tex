@@ -2,81 +2,112 @@
 \section{Results}
 \label{sec:results}
 % ============================================================================
-% Every number below is printed by a script in scripts/, and VERIFICATION.txt
-% (scripts/verify_all.sh) records one full run of all of them; rerun before
-% trusting a number here.
+% Every number below is printed by the script named next to it, and
+% VERIFICATION.txt (scripts/verify_all.sh) records one full run of all of
+% them; rerun before trusting a number here.
 
 \subsection{Pair production from the bare vacuum}
 
 Figure~\ref{fig:pairs} shows the particle density after a quench from the bare
-vacuum, computed exactly. Pairs appear because the bare vacuum is not an
-eigenstate of the full Hamiltonian, and the further its energy lies above the
-true ground energy, the more pairs appear: as that gap shrinks from 1.477 at
-$m = 0$ to 0.553 at $m = 2w$ (in units of $w$), the peak density falls from
-0.612 to 0.175. Energy is conserved to \num{5e-15}, the total charge never
-leaves zero, and the two outer links carry the same field to within
-\num{1e-15}, as CP requires.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\textwidth]{04_pair_production.pdf}
-  \caption{Left: particle density after a quench from the bare vacuum for four
-  fermion masses, computed exactly. Right: the field on each link at
-  $m = 0.5\,w$; the two outer links coincide, as CP requires.}
-  \label{fig:pairs}
-\end{figure}
+vacuum, computed exactly. Energy is conserved to \num{5e-15} for all four
+masses, and the total charge never leaves zero. Pairs appear because the bare
+vacuum is not an eigenstate of the full Hamiltonian
+(Section~\ref{sec:observables}), and Table~\ref{tab:quench} makes that
+quantitative: the larger the gap between the energy of the bare vacuum and the
+true ground-state energy, the more pairs appear, monotonically across the four
+masses studied. The two outer links carry identical
+flux at every time, $|\langle\Lop{1}\rangle - \langle\Lop{3}\rangle| <
+\num{1e-15}$, as Eq.~\eqref{eq:cp} requires for this CP-symmetric initial state.
 
 Four sites are enough for this signal. Solved exactly on chains of up to 12
-sites, the same Hamiltonian shows the same rise and dip
-(Figure~\ref{fig:sizes}): at $N = 12$ the dip is 9\,\% deeper, the extrema 4 to
-6\,\% earlier and the ground-state condensate 4\,\% smaller. The short chain
-departs only after the first oscillation, which the signal here does not use.
+sites, in the neutral sector, the same Hamiltonian shows the same rise and dip
+(Figure~\ref{fig:sizes}); at $N = 12$ the dip is 9\,\% deeper, the extrema 4
+to 6\,\% earlier and the ground-state condensate 4\,\% smaller. Only after the
+first oscillation, which the signal here does not use, does the short chain
+depart. The lattice spacing is fixed, so this says nothing about the continuum.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{12_larger_lattices.pdf}
   \caption{(a) Particle density after the quench for $N = 4$ to 12, solved
   exactly; dashed lines mark $t_{\mathrm{p}}$ and $t_{\mathrm{t}}$. (b) The
-  recombination dip and the ground-state condensate against $N$.}
+  recombination dip and the ground-state condensate against $N$. Produced by
+  \texttt{scripts/12\_larger\_lattices.py}.}
   \label{fig:sizes}
 \end{figure}
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{04_pair_production.pdf}
+  \caption{Left: particle density against time after a quench from the bare
+  vacuum, for four fermion masses, computed exactly. Right: the electric field
+  on each link at $m = 0.5\,w$; the two outer links coincide, as CP requires.
+  Produced by \texttt{scripts/04\_pair\_production\_preview.py}.}
+  \label{fig:pairs}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Why pairs appear. $E_{\mathrm{bare}}$ is the energy of the bare
+  vacuum, $E_0$ the exact ground-state energy, and $\nu_{\max}$ the largest
+  particle density reached for $0 \le t \le 12$ ($J = w$).}
+  \label{tab:quench}
+  \small
+  \begin{tabular}{ccccc}
+    \toprule
+    $m/w$ & $E_{\mathrm{bare}}$ & $E_0$ & $E_{\mathrm{bare}} - E_0$ & $\nu_{\max}$ \\
+    \midrule
+    0.0 & $\phantom{-}0.000$ & $-1.477$ & 1.477 & 0.612 \\
+    0.5 & $-1.000$ & $-2.075$ & 1.075 & 0.463 \\
+    1.0 & $-2.000$ & $-2.828$ & 0.828 & 0.335 \\
+    2.0 & $-4.000$ & $-4.553$ & 0.553 & 0.175 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \subsection{Trotter error against shot noise: the crossover}
 
-The Trotter error scales with the predicted exponents
-(Figure~\ref{fig:trotter}, left), so its size at any step can be trusted. At
-$t = 3$ the shot-noise uncertainty on the particle density is \num{0.0190} at
-256 shots, \num{0.0096} at 1000 and \num{0.0047} at 4096, and the Trotter bias
-falls below these floors at $\delta t_\times = 0.254$, $0.182$ and $0.128$,
-between 11 and 12, 16 and 17, and 23 and 24 steps (Figure~\ref{fig:trotter},
-right). At the first recombination minimum, $t = 1.76$, the crossovers are 0.47,
-0.36 and 0.25. A step smaller than the crossover buys accuracy the statistics
-cannot resolve, while the circuit keeps growing: the two-qubit gate count to
-$t = 3$ rises from 320 at $\delta t = 0.3$ to 6400 at $\delta t = 0.015$.
+The Trotter error scales with the predicted exponents (Figure~\ref{fig:trotter},
+left), so its size at any step can be trusted. Figure~\ref{fig:trotter} (right)
+compares the Trotter bias in the particle density at $t = 3$ with the shot-noise
+uncertainty. The standard error computed from the full distribution is \num{0.0190} at
+256 shots,
+\num{0.0096} at 1000 and \num{0.0047} at 4096, and the Trotter bias falls below
+these floors at $\delta t_\times = 0.254$, $0.182$ and $0.128$, between 11 and
+12, 16 and 17, and 23 and 24 steps respectively. At the first recombination
+minimum, $t = 1.76$, the crossover sits at $\delta t_\times = 0.47$, $0.36$ and
+$0.25$ for the same shot counts (\texttt{scripts/08}). Below the crossover a
+smaller step buys accuracy the statistics cannot resolve, while the circuit
+keeps growing: the two-qubit gate count at $t = 3$ rises from 320 at
+$\delta t = 0.3$ to 6400 at $\delta t = 0.015$.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{05_qiskit_trotter.pdf}
   \caption{Left: Trotter error against step size, with the scaling exponent
-  fitted. Centre: particle density measured from finite shots. Right: Trotter
-  bias against the shot-noise uncertainty at 256, 1000 and 4096 shots, at
-  $t = 3$.}
+  fitted rather than assumed. Centre: particle density measured from finite
+  shots. Right: the crossover between Trotter bias and the shot-noise
+  uncertainty at 256, 1000 and 4096 shots, at $t = 3$. Produced by
+  \texttt{scripts/05\_qiskit\_trotter.py}.}
   \label{fig:trotter}
 \end{figure}
 
 \subsection{Gate error and the failure threshold}
 
-Gate error pulls the particle density toward $\tfrac12$, its value in the
-completely mixed state, starting with the later times, whose circuits are deeper
-(Figure~\ref{fig:threshold}a). At $\epsilon_2 = 10^{-3}$ the dip keeps about
-half its noiseless size; at $10^{-2}$ it is gone. Table~\ref{tab:threshold}
-gives the threshold for three step sizes.
+Figure~\ref{fig:threshold}(a) shows what depolarising gate error does to the
+pair-production signal at $\delta t = 0.1$. The density is pulled toward the
+maximally mixed value $\tfrac12$, the later times first, because their circuits
+are deeper. At $\epsilon_2 = 10^{-3}$ the recombination dip keeps about half its
+noiseless size; at $\epsilon_2 = 10^{-2}$ it is gone.
+Figure~\ref{fig:threshold}(b) and Table~\ref{tab:threshold} give the failure
+threshold for three step sizes.
 
 \begin{table}[t]
   \centering
   \caption{Failure threshold $\epsilon^\ast$, the two-qubit error at which the
-  dip falls to twice its shot-noise uncertainty. $n_{\mathrm{CX}}$ is the CX
-  count of the deeper (trough) circuit.}
+  recombination dip falls to twice its shot-noise uncertainty, with
+  $\epsilon_1 = \epsilon_2/10$. $n_{\mathrm{CX}}$ is the CX count of the deeper
+  (trough) circuit. From \texttt{scripts/06\_noise\_threshold.py}.}
   \label{tab:threshold}
   \small
   \begin{tabular}{cccccc}
@@ -93,99 +124,142 @@ gives the threshold for three step sizes.
 
 The threshold is set by circuit depth. At 1000 shots the product
 $\epsilon^\ast n_{\mathrm{CX}}$ lies between 1.92 and 2.03 for all three step
-sizes: the signal is lost once the summed error of the CX gates in the deepest
-circuit reaches about two, which for depolarising noise means about 2.5 errors
-on average. More shots help little. The dip reaches zero at only about 1.37
-times the 1000-shot threshold (last column of Table~\ref{tab:threshold}), so ten
-times more shots raise the threshold by only about 20\,\%. The assumed
-single-qubit error matters little: setting it to zero or to $0.3\,\epsilon_2$
-moves the threshold by $+8\,\%$ and $-13\,\%$ at every step size.
+sizes: the signal is lost once the summed infidelity of the CX gates in the
+deepest circuit reaches about two, which for depolarising noise means about 2.5
+Pauli errors on average. At small error the dip shrinks roughly in proportion to the
+fidelity of the trough circuit: at $\epsilon_2 = 10^{-3}$ it keeps 0.51, 0.72
+and 0.81 of its size for the three step sizes, against trough fidelities $F_Q$
+of 0.54, 0.74 and 0.82. Near the threshold it falls faster than that, and
+$F_Q$ at $\epsilon^\ast$ is still 0.11 to 0.13. The dip reaches zero at a
+finite gate error, only about 1.37 times the 1000-shot threshold (the column without
+shot noise in Table~\ref{tab:threshold}), and that zero crossing, not the
+$M^{-1/2}$ fall of the noise floor, limits what more shots can buy: going from
+$10^3$ to $10^4$ shots raises the threshold by only about 20\,\%. The assumed
+single-qubit error matters little: setting $\epsilon_1 = 0$ or
+$\epsilon_1 = 0.3\,\epsilon_2$ instead of $\epsilon_2/10$ moves the threshold by
+$+8\,\%$ and $-13\,\%$ at every step size.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{06_noise_threshold.pdf}
   \caption{(a) Particle density under depolarising gate error at
   $\delta t = 0.1$; dashed lines mark $t_{\mathrm{p}}$ and $t_{\mathrm{t}}$.
-  (b) Dip $D$ (solid), twice its uncertainty at 1000 shots (dashed), and the
-  dip predicted from charge data at $\epsilon_0 \approx \epsilon^\ast/10$
-  (dotted); vertical lines mark $\epsilon^\ast$. (c) Signal retained against the
-  fidelity read from $\mathrm{Var}(Q)$, Eq.~\eqref{eq:FQ}; the diagonal is
-  perfect prediction.}
+  (b) Recombination dip $D$ (solid), twice its shot-noise uncertainty at 1000
+  shots (dashed), and the dip predicted from charge-conservation data taken at
+  $\epsilon_0 \approx \epsilon^\ast/10$ (dotted). Vertical lines mark
+  $\epsilon^\ast$. (c) Signal retained against the fidelity read from
+  $\mathrm{Var}(Q)$, Eq.~\eqref{eq:FQ}; the diagonal is perfect prediction.
+  Produced by \texttt{scripts/06\_noise\_threshold.py}.}
   \label{fig:threshold}
 \end{figure}
 
 \subsection{Does charge conservation predict the threshold?}
 
-For depolarising gate noise it does, optimistically by 10 to 17\,\% at 1000
-shots. At small error the dip shrinks almost in proportion to the fidelity read
-from the charge variance: at $\epsilon_2 = 10^{-3}$ it keeps 0.51, 0.72 and
-0.81 of its size for the three step sizes, against $F_Q$ of 0.54, 0.74 and
-0.82. From data at $\epsilon_0 \approx \epsilon^\ast/10$ the method predicts
-thresholds 1.15, 1.14 and 1.17 times the true value, and 1.10 to 1.13 times it
-from $\epsilon_0 \approx \epsilon^\ast/3$. Every prediction is optimistic.
-Near the threshold the dip falls faster than the fidelity, which is still 0.11
-to 0.13 at $\epsilon^\ast$, because local gate noise erodes the dip faster than
-global noise with the same charge violation would; the points in
-Figure~\ref{fig:threshold}c sit slightly below the diagonal. At $10^4$ shots the
-threshold lies at lower fidelity and the overestimate grows to 19 to 36\,\%. For
-dephasing on the gates it is 27 to 42\,\% at 1000 shots: how well the diagnostic
-works depends on the kind of gate noise, not only on how much there is.
+For depolarising gate noise it does, to between 10 and 17\,\% at 1000 shots.
+With $\mathrm{Var}(Q)$ at $\epsilon_0 \approx \epsilon^\ast/10$ computed from
+the full, unsampled distribution, the procedure of
+Section~\ref{sec:budget-method} predicts thresholds 1.15, 1.14 and 1.17 times
+the true value for $\delta t = 0.1$, $0.2$ and $0.3$, and 1.10 to 1.13 times it
+from $\epsilon_0 \approx \epsilon^\ast/3$: every prediction is optimistic.
+Real gate noise erodes the dip somewhat faster than a global depolarising
+channel with the same charge violation would, and Figure~\ref{fig:threshold}(c)
+shows it: the depolarising points lie close to the diagonal but slightly below
+it. At $10^4$ shots the threshold sits at lower fidelity, where this small offset
+matters more, and the overestimate grows to between 19 and 36\,\%. For
+dephasing on the CX gates the prediction is worse. Those points lie well below
+the diagonal, and the same procedure overestimates the threshold by 27 to
+42\,\% at 1000 shots. How well the charge diagnostic predicts the threshold
+depends on the kind of gate noise, not only on how much of it there is.
 
-A single 1000-shot run adds its own scatter. Over 200 sampled data sets the
-median predicted ratio is 1.09 to 1.18, and the central 68\,\% of predictions
-has a half-width of 0.11 to 0.16, as large as the bias itself. A single run is
-optimistic 80 to 92\,\% of the time, but it cannot measure its own bias.
+With 1000-shot data at $\epsilon_0$, the shot noise on $\mathrm{Var}(Q)$ itself
+matters about as much as the bias. For depolarising noise, over 200 sampled
+data sets, the median predicted ratio is between 1.09 and 1.18 for the six
+combinations of step size and $\epsilon_0$, and the central 68\,\% of
+predictions has a half-width of 0.11 to 0.16, comparable to the bias. A single
+run is optimistic 80 to 92\,\% of the time, but its scatter is as large as its
+bias, so one run cannot measure its own bias.
 
-For dephasing between steps the diagnostic fails completely. The charge variance
-stays below \num{1e-33} while the dip shrinks to zero at a phase-flip
-probability of 0.036 per qubit per step of $\delta t = 0.1$, and the CP
-asymmetry is equally blind. A charge-based diagnostic bounds the damage from
-errors that move charge and says nothing about errors that only scramble phases.
-This is the kind of noise Martinez \emph{et al.}\ fitted to their data, 0.038
-per step, though the numbers are not directly comparable because their steps
-were longer~\cite{martinez2016}.
+For dephasing on the logical state the diagnostic fails completely.
+$\mathrm{Var}(Q)$ stays below \num{1e-33} while the dip shrinks to zero at a
+phase-flip probability of 0.036 per qubit per step of $\delta t = 0.1$ (18 steps
+to $t_{\mathrm{t}}$), and the points in
+Figure~\ref{fig:threshold}(c) form a vertical line at $F_Q = 1$. The CP
+asymmetry is equally blind, because a uniform dephasing channel respects CP. A
+charge-based diagnostic therefore bounds the damage from errors that move charge
+and says nothing about errors that only scramble phases. This is the kind of
+dephasing Martinez \emph{et al.}\ fitted to their data~\cite{martinez2016}
+(Section~\ref{sec:discussion}); their fitted 0.038 per step is not directly
+comparable with 0.036 here, because their time steps were longer.
 
-\subsection{The full budget and the optimal step}
+\subsection{The full budget and the optimal step size}
 
-Figure~\ref{fig:budget}a combines all four sources for one 1000-shot measurement
-of $\nu(t_{\mathrm{t}})$ with 1\,\% readout error. Without gate error the total
-error falls with the step until it reaches the floor set by shot noise and
-readout. With gate error it has a minimum: the optimal step is $0.35$ (160 CX)
-at $\epsilon_2 = 3\times10^{-4}$, $0.44$ (128 CX) at $10^{-3}$ and $0.59$
-(96 CX) at $3\times10^{-3}$. The worse the hardware, the coarser the best step,
-as Shaw \emph{et al.}\ anticipate~\cite{shaw2020}. At the optimum gate error
-dominates and the Trotter bias is a quarter to two-fifths of it, and refining
-the step further makes the answer worse.
+Figure~\ref{fig:budget}(a) puts all four sources together for one 1000-shot
+measurement of $\nu(t_{\mathrm{t}})$ with 1\,\% readout error. Without gate
+error the total error falls as $\delta t$ shrinks until it reaches the floor set
+by shot noise and readout bias. With gate error it has a minimum. The optimal
+step is $\delta t = 0.35$ (160 CX) at $\epsilon_2 = 3\times 10^{-4}$,
+$0.44$ (128 CX) at $10^{-3}$, and $0.59$ (96 CX) at $3\times10^{-3}$: the worse
+the hardware, the coarser the best Trotter step, as the bound of Shaw
+\emph{et al.}\ anticipates~\cite{shaw2020}. At the optimum gate error
+dominates, and the Trotter bias is between a quarter and two-fifths of it.
+Refining the step past the optimum makes the answer worse, and the figure shows
+by how much.
 
-Which error dominates depends on what is measured (Figure~\ref{fig:budget}b).
-At $\epsilon_2 = 10^{-3}$ and the optimal step, gate error is 89\,\% of the
-summed squared error on the particle density, 59\,\% on the outer-link field and
-only 29\,\% on the middle-link field, where Trotter error dominates. The middle
-link sits at $-0.05$, close to its mixed-state value of zero, so depolarising
-noise has little to erase there, and there is correspondingly little signal.
+The decomposition depends on the observable (Figure~\ref{fig:budget}(b)). At
+$\epsilon_2 = 10^{-3}$ and the optimal step, gate error is 89\,\% of the summed
+squared error on the particle density, 59\,\% on the outer-link field, and only
+29\,\% on the middle-link field, where Trotter error dominates. The middle-link
+field is nearly immune to depolarising noise because its exact value at this
+time, $-0.05$, is already close to its value in the maximally mixed state, zero;
+the outer links sit at $-0.16$, far from their mixed-state value of $-0.5$. An
+observable whose ideal value lies near its mixed-state value has little left for
+depolarising noise to erase, and correspondingly little signal.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{08_error_budget.pdf}
   \caption{(a) Root-mean-square error of a 1000-shot measurement of
-  $\nu(t_{\mathrm{t}})$ against step size, with 1\,\% readout error, for four
-  two-qubit error rates; stars mark the optimum. (b) Shares of the squared error
-  at the optimum for $\epsilon_2 = 10^{-3}$.}
+  $\nu(t_{\mathrm{t}} = 1.76)$ against step size, with 1\,\% readout error, for
+  four two-qubit error rates; stars mark the optimum. (b) Shares of the summed
+  squared error at the optimum for $\epsilon_2 = 10^{-3}$. Produced by
+  \texttt{scripts/08\_error\_budget.py}.}
   \label{fig:budget}
 \end{figure}
 
 \subsection{Ground state by SKQD}
 
-The ground state is 71\,\% bare vacuum, with the rest spread over the other
-neutral bitstrings; the one with the longest flux string, $|1100\rangle$, has a
-weight of only \num{6.5e-4}. Confinement therefore suppresses exactly the
-bitstrings SKQD is most likely to miss. With four Trotter steps of
-$\delta t = 0.3$, the expected relative energy error falls below $10^{-3}$ at 12
-shots per step and reaches zero to machine precision by 500. Gate error at
-$\epsilon_2 = 3\times10^{-3}$ makes SKQD slightly worse, 15 shots per step
-instead of 12: noise spreads probability over all sixteen bitstrings, the ten
-charged ones are discarded, and fewer shots land where they are needed. At
-$N = 4$ the only error left in SKQD is a needed bitstring that is never sampled,
-and a few hundred shots remove it.
+At these parameters the ground state puts 71\,\% of its weight on the bare
+vacuum $|0101\rangle$, 10\,\% on each of $|0110\rangle$ and $|1001\rangle$,
+7.5\,\% on $|0011\rangle$, 1.7\,\% on $|1010\rangle$, and \num{6.5e-4} on
+$|1100\rangle$, the configuration with the longest flux string. Confinement
+suppresses exactly the bitstrings SKQD is most likely to miss.
+Figure~\ref{fig:skqd} shows the exact expected SKQD energy error against the
+number of shots per Krylov step. With four full Trotter steps of
+$\delta t = 0.3$, the relative energy error falls below $10^{-3}$ at 12 shots
+per step, and by 500 shots it is zero to machine precision. The chiral
+condensate converges with it: its expected error is \num{-8.3e-3} at 5 shots per
+step and \num{-2.2e-5} at 50. A single hopping-only step of the kind Rosanowski
+\emph{et al.}\ use needs 38 shots for $10^{-3}$ at $w\,\delta t = 0.77$ and 278 at
+$w\,\delta t = 0.385$, the step they actually applied
+(Section~\ref{sec:skqd}). Gate error at
+$\epsilon_2 = 3\times10^{-3}$ makes SKQD slightly worse, not better: 15 shots
+per step instead of 12. Noise spreads
+probability over all sixteen bitstrings, but the ten charged ones are
+discarded, so at a fixed shot count fewer samples land in the neutral sector. At
+$N = 4$ the only error left in SKQD is a needed bitstring that is never
+sampled, and a few hundred shots remove it.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{07_skqd.pdf}
+  \caption{(a) Exact expected SKQD energy error against shots per Krylov step,
+  for four full second-order steps without and with gate error, and for one
+  hopping-only step at $w\,\delta t = 0.77$ and $0.385$; crosses are a Monte
+  Carlo check. The dashed line is a relative error of $10^{-3}$. (b) Probability
+  that at least one bitstring of the ground state is never sampled. The
+  single-step configurations use a quarter of the total shots at the same
+  horizontal position. Produced by \texttt{scripts/07\_skqd\_ground\_state.py}.}
+  \label{fig:skqd}
+\end{figure}
 
 \clearpage  % flush the Results figures before the Discussion begins

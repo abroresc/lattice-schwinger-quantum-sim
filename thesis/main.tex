@@ -32,24 +32,22 @@
 \newpage
 
 \begin{abstract}
-Quantum computers can follow gauge theories in real time, where classical
-lattice simulations fail, but every result carries three kinds of error: Trotter
-error from discrete time steps, shot noise from a finite number of measurements,
-and hardware error. This thesis separates the three for the lattice Schwinger
-model, quantum electrodynamics in one dimension, on four sites and four
-simulated qubits, and checks every stage against the exact solution. At 1000
-measurements the Trotter error on the particle density falls below the shot
-noise at a time step of 0.18 at $t = 3$. At that count the signal of pair
-production is lost once the error per two-qubit gate times the number of such
-gates reaches about two, at all three step sizes tried, and the best step grows
-with the gate error.
-The violation of charge conservation, measured without knowing the exact answer,
-predicts that threshold with an optimistic bias of 10 to 17\,\% for depolarising
-noise, less well for dephasing on the gates, and not at all for dephasing
-between time steps, the noise model fitted to the first experiment on this
-system. A sample-based method finds the ground-state energy to an expected
-relative error of $10^{-3}$ with 12 measurements per circuit, or 15 with gate
-error.
+Quantum computers can follow gauge theories in real time, where lattice Monte
+Carlo fails, but each result carries Trotter error from discrete time steps,
+shot noise from finitely many measurements, and hardware error. This thesis
+separates the three for the lattice Schwinger model, quantum electrodynamics in
+one dimension, on four sites and four simulated qubits, checking every stage
+against exact diagonalisation. At 1000 shots the Trotter error on the particle
+density falls below the shot noise at a step of 0.18 at $t = 3$. At that shot
+count the pair-production signal is lost once the two-qubit gate infidelity
+times the number of CX gates reaches about two at all three step sizes tried,
+and the best step grows with the gate error. The violation of charge
+conservation, measured without the exact answer, predicts that threshold with
+an optimistic bias of 10 to 17\,\% for depolarising noise and a larger one for
+dephasing on the gates, and misses it entirely for dephasing between time
+steps, the noise model fitted to the first experiment on this system. A
+sample-based Krylov method reaches a mean relative energy error of $10^{-3}$
+with 12 shots per circuit, or 15 with gate error.
 \end{abstract}
 \newpage
 

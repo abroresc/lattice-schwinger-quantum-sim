@@ -40,7 +40,7 @@ flowchart LR
 ## Other ways in
 
 - *The thesis,* [`thesis/main.pdf`](../../thesis/main.pdf): the same story
-  with every reference, about 6,500 words.
+  with every reference, about 8,000 words.
 - *The derivation,* [`docs/derivation.md`](../derivation.md): the
   Hamiltonian derived from the continuum Lagrangian, with a twelve-question
   self-test at the end.

@@ -76,7 +76,7 @@ per circuit, or 15 with gate error. [Chapter 7 →](docs/tour/07-ground-state-fr
 |---|---|
 | 2 minutes | This page, down to here |
 | 45 minutes | [The tour](docs/tour/README.md): nine short chapters from "why simulate empty space?" to "where this stops", built up from basic quantum mechanics, with the math in boxes you can open or skip |
-| An evening | [The thesis](thesis/main.pdf): about 6,500 words, 61 references |
+| An evening | [The thesis](thesis/main.pdf): about 8,000 words, 62 references |
 | A weekend | [`docs/derivation.md`](docs/derivation.md), the Hamiltonian derived from the continuum Lagrangian, and [`docs/error-budget.md`](docs/error-budget.md), the noise and error analysis in full |
 | Doubts about a number | Run the script that prints it (below), or [break the code on purpose](docs/tour/08-how-we-know-it-is-right.md#break-it-yourself) and watch the tests catch it |
 
@@ -207,31 +207,7 @@ I used AI tools to write the scaffolding of the code, to debug it
 (particularly the sign conventions in the Jordan-Wigner strings), to find my
 way through the literature and to draft text. The derivations, the design of
 the numerical experiments and the analysis are mine. Every claim an AI tool
-made about a paper was checked against that paper before it entered this
-repository.
-
-The checks built into the project caught errors in what the tools drafted, all
-corrected in this version. Two were in the code: a wrong guess about Qiskit's
-qubit order and an ill-conditioned step in the Ising-chain check. The third was
-a physics claim, that dephasing on the compiled gates is invisible to the
-charge diagnostic. Simulation showed this holds only for dephasing on the
-logical state (thesis Section 3.6).
-
-A review of the draft then found statements that the numbers contradicted. Two
-test tolerances were quoted as measured residuals. The symmetry argument for
-CP (thesis Eq. 6) claimed more than it proved, and the two components of ψ were
-described wrongly. The Hellmann-Feynman check was presented as stronger than it
-is, and the account of where the energy of the produced pairs comes from had it
-backwards.
-
-Checking every literature claim against its paper, before the Discussion was
-written, found four errors in the Introduction and Methods. Shaw et al.'s bound
-adds the Trotter and gate biases linearly, not in quadrature. Rosanowski et al.
-report energies on up to 20 qubits, not 30, and quote their gate fidelity
-rather than measure it. Halimeh and Hauke's penalty result had been quoted
-without its restriction to coherent errors. Reproducing the curves of Martinez
-et al. found the last one: Methods had written the first-order step in reverse
-order.
+made about a paper was checked against that paper.
 
 ---
 
