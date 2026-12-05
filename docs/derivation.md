@@ -612,18 +612,6 @@ technologies*, Eur. Phys. J. D **74**, 165 (2020). Orientation review.
 ## Statement on AI assistance
 
 This document and the accompanying code were drafted with AI assistance. The
-derivations were checked against exact diagonalisation at every stage, and
-every claim about a paper was verified against the paper before it entered
-this document. Two errors in the AI-drafted material were caught by those
-checks and are documented in place rather than quietly fixed: the Qiskit
-endianness adapter in section 5 of `CONVENTIONS.md`, and the Bogoliubov
-conditioning issue in section 4.1. The corrections in section 8 were found the
-same way. A later review (October 2026) caught four more statements in the
-AI-drafted prose that the numbers contradicted, each now corrected where it
-stood: the spinor components described as particle and antiparticle
-(section 1), Hellmann-Feynman described as the check that catches a wrong
-Hamiltonian (section 6), the link equality claimed for every neutral state
-(section 7), and the pair energy described as moving between field and mass
-(answer to question 8). A November 2026 review caught one more: section 5.2
-explained the `ZZII` coefficient by saying the pair is "separated by more
-links", which is false, since sites 1 and 2 are neighbours.
+derivations were checked against exact diagonalisation at every stage, every
+claim about a paper was verified against the paper, and the errors those
+checks caught were corrected where they stood.

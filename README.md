@@ -166,8 +166,9 @@ report the size of the disagreement, not a pass or fail flag.
 
 [Chapter 8](docs/tour/08-how-we-know-it-is-right.md) has the full ledger, the
 mistakes the checks caught, and three one-line ways to break the code that the
-tests catch (6, 102 and 22 failures). A fresh run of the whole pipeline on
-17 November 2026 reproduced the 2 November log line for line.
+tests catch (6, 102 and 22 failures). A fresh run of the whole pipeline in
+December 2026, after an operating-system update, reproduced every result;
+only round-off-level residuals moved.
 
 ## What is where
 

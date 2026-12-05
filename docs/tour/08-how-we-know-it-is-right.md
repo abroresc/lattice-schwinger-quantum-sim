@@ -127,9 +127,10 @@ bash scripts/verify_all.sh      # about ten minutes
 This runs the test suite and every numbered script in order, regenerates every
 figure, and rewrites [`VERIFICATION.txt`](../../VERIFICATION.txt) with the
 library versions it ran on. Seeds are fixed and versions are pinned in
-[`requirements-lock.txt`](../../requirements-lock.txt). A fresh run on
-17 November 2026 reproduced the 2 November log line for line, and every figure
-came out byte-identical.
+[`requirements-lock.txt`](../../requirements-lock.txt). A fresh run in
+December 2026, after an operating-system update, reproduced every result;
+only round-off-level residuals moved, and the figures changed only at that
+level.
 
 *In the code:* [`analytics.py`](../../src/schwinger/analytics.py) (the
 known answers), [`replication.py`](../../src/schwinger/replication.py) (the

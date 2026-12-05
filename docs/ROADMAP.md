@@ -20,7 +20,7 @@ something unverified.
 | Oct 20 | Introductory talk and research check-in. |
 | Nov 2 | Discussion, Conclusion and Abstract drafted; every statement about a paper checked against the paper, which corrected four claims. From the advisor's feedback: Fig. 2(a) of Martinez et al. reproduced, and the model solved exactly on up to 12 sites. |
 | Nov 17 | Final capstone talk. Thesis brought to full-draft form; this repository's tour, animations and state diagram added; a fresh run of the whole pipeline reproduced the Nov 2 log line for line. |
-| Late Nov, early Dec | Full draft, then the final draft. |
+| Dec 4 | Final thesis submitted for department review. A fresh run of the whole pipeline reproduced every result; after an operating-system update only round-off-level residuals moved. |
 
 ## Decisions that changed the plan
 
