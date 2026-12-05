@@ -47,7 +47,7 @@ Every stage of the pipeline carries one:
 | Circuits | Trotter slopes, predicted 1 and 2 | 1.036, 2.003 |
 | Noise | density matrix vs. state vector, noise off | $1.5\times10^{-14}$ |
 | Noise | infidelity convention vs. Qiskit | $4\times10^{-12}$ |
-| Statistics | scatter / quoted standard error | 0.97 to 1.01 |
+| Statistics | scatter / quoted standard error | 0.97 to 1.02 |
 | Budget | mean squared error / prediction | 0.999 |
 | SKQD | full sector vs. exact ground energy | $4\times10^{-16}$ |
 | SKQD | exact bias formula vs. 20,000 runs | $1.020$ vs. $1.002(40)\times10^{-3}$ |

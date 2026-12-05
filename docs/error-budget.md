@@ -33,7 +33,7 @@ identical to running the circuit M times.
 
 *The formula to know:* standard error of a mean = sqrt(variance per shot
 / M). The particle number per shot is 0, 1, 2, 3 or 4, so do not use the
-Bernoulli `sqrt(p(1-p)/M)`. Checked: real scatter / quoted error = 0.97 to 1.01.
+Bernoulli `sqrt(p(1-p)/M)`. Checked: real scatter / quoted error = 0.97 to 1.02.
 
 ## 2. Everything comes from one measurement basis
 

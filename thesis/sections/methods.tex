@@ -35,7 +35,7 @@
                                        Free fermions, all 16 levels: \num{9e-16}};
     \node[chk, right=0.55cm of c] (cc) {Gauss's law an identity: 0;\quad $[\Hop,\hat Q]$: 0};
     \node[chk, right=0.55cm of d] (cd) {Three constructions: 0\\
-                                       Hellmann--Feynman: \num{4e-12}};
+                                       Hellmann--Feynman: \num{2e-11}};
     \node[chk, right=0.55cm of e] (ce) {Exponents 1.036, 2.003 (predicted 1, 2)\\
                                        CP preserved without noise: \num{5e-16}};
     \node[chk, right=0.55cm of f] (cf) {Noise-free limit: \num{1.5e-14}; closed forms
@@ -211,7 +211,7 @@ error rates that are swept rather than taken from one device.
     Fermionic form through Jordan--Wigner vs.\ spin form & $0$ \\
     Strong coupling, $E_0 = -mN/2$ at $w = 0$ & $0$ \\
     Free fermions, all 16 levels at $m = J = 0$ & \num{9e-16} \\
-    Hellmann--Feynman: condensate vs.\ $N^{-1}dE_0/dm$ & \num{4e-12} \\
+    Hellmann--Feynman: condensate vs.\ $N^{-1}dE_0/dm$ & \num{2e-11} \\
     Gauss's law as an operator identity; $[\Hop,\hat Q]$ & $0$; $0$ \\
     $[\mathrm{CP},\Hop]$ inside $Q = 0$ (largest element on the full space: 5) & $0$ \\
     CP maps $\hat\rho_n \to -\hat\rho_{N+1-n}$ and $\Lop{n} \to \Lop{N-n} - \hat Q$ & $0$; $0$ \\
@@ -236,11 +236,11 @@ error rates that are swept rather than taken from one device.
     Fully depolarising CX: $|\mathrm{Var}(Q) - N/4|$ & $0$ \\
     \midrule
     \multicolumn{2}{l}{\emph{Statistics, budget and ground state}} \\
-    Scatter of 400 simulated runs / quoted standard error, $\nu$ and $\mathrm{Var}(Q)$ & 0.97 to 1.01 \\
+    Scatter of 400 simulated runs / quoted standard error, $\nu$ and $\mathrm{Var}(Q)$ & 0.97 to 1.02 \\
     Mean squared error of 600 runs / $(b^2 + \sigma^2)$ & 0.999 \\
-    Threshold prediction on data that obey the global model & \num{2e-16} \\
+    Threshold prediction on data that obey the global model & \num{1e-16} \\
     Dip, four channels, $\delta t = 0.1$ to 0.3: largest $D - D_{\mathrm{noiseless}}$ ($< 0$) & \num{-2e-4} \\
-    SKQD on the full neutral sector vs.\ exact ground energy & \num{4e-16} \\
+    SKQD on the full neutral sector vs.\ exact ground energy & $0$ \\
     SKQD bound: smallest $E(S) - E_0$, 62 proper subspaces (must be $> 0$) & \num{3.2e-3} \\
     SKQD bias, 15 shots per Krylov step: exact / 20\,000 sampled runs
       & \num{1.020e-3} / \num{1.002(40)e-3} \\
@@ -268,7 +268,7 @@ second and fourth central moments of $Q$. In simulation $p_z$ is known, so
 $\sigma_x$ is computed rather than estimated; realistic data sets are drawn from
 $p_z$ by
 multinomial sampling, statistically identical to $M$ runs, and over 400 of them
-the scatter is 0.97 to 1.01 times the quoted standard error.
+the scatter is 0.97 to 1.02 times the quoted standard error.
 
 \subsection{Hardware noise models}
 \label{sec:noise}

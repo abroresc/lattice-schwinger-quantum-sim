@@ -161,7 +161,7 @@ report the size of the disagreement, not a pass or fail flag.
 | Strong-coupling and free-fermion limits | 0 and $9\times10^{-16}$ |
 | Circuit against exact evolution, 4000 steps | $7\times10^{-8}$ |
 | Trotter error slopes, predicted 1 and 2 | 1.036 and 2.003 |
-| Quoted shot noise against the scatter of 400 simulated runs | ratio 0.97 to 1.01 |
+| Quoted shot noise against the scatter of 400 simulated runs | ratio 0.97 to 1.02 |
 | Published curves of Martinez et al. Fig. 2(a), recomputed | within 0.001 |
 
 [Chapter 8](docs/tour/08-how-we-know-it-is-right.md) has the full ledger, the

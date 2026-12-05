@@ -424,7 +424,7 @@ is left.
 | `[H, Q] = 0` | 0 | Charge bookkeeping is consistent |
 | Strong coupling `E0 = -mN/2` at `w = 0` | 0 | Mass and electric terms |
 | Free fermion limit, all 16 levels | 9e-16 | Hopping term and the JW string |
-| Hellmann-Feynman on the condensate (worst of m = 0.5w, 1.5w) | 3e-11 | Condensate operator matches the mass term (only that) |
+| Hellmann-Feynman on the condensate (worst of m = 0.5w, 1.5w) | 2e-11 | Condensate operator matches the mass term (only that) |
 | CP symmetry inside `Q = 0` (`scripts/09`) | 0 | Structure of the electric term |
 | Qiskit `SparsePauliOp` rebuild | 0 | The implementation, independent of the derivation |
 
@@ -445,9 +445,9 @@ every subset sum. All 16 levels, not just the ground state.
 *Hellmann-Feynman.* The staggered mass term is exactly `m N` times the
 chiral condensate operator, so `<psi-bar psi> = (1/N) dE0/dm`. Computing the
 condensate from the ground-state vector and from a finite difference of
-eigenvalues are different calculations, and they agree to 4e-12 at m = 0.5w and
-3e-11 at m = 1.5w, the size of
-the finite-difference error. What that proves is narrow. The theorem
+eigenvalues are different calculations, and they agree to between 4e-12 and
+3e-11 at m = 0.5w and 1.5w, the size of the finite-difference error (which
+digit comes out is round-off, so it changes from machine to machine). What that proves is narrow. The theorem
 `dE0/dm = <dH/dm>` holds for any Hamiltonian of the form `H0 + m V`, whatever
 `H0` is. So agreement shows that the condensate operator is exactly
 `(1/N) dH/dm`: the observable and the mass term cannot disagree in sign or

@@ -71,8 +71,9 @@ def hellmann_feynman_residual(n_sites: int, m: float, w: float, J: float, dm: fl
     the mass term agree in sign and normalisation. A wrong hopping or electric
     term would pass it. The constructions and the limits cover those terms.
 
-    Returns the absolute difference. Measured 4e-12 at m = 0.5w and 3e-11 at
-    m = 1.5w with a central difference at dm = 1e-5; anything at 1e-3 or larger is a bug, not truncation error.
+    Returns the absolute difference. Measured between 4e-12 and 3e-11 at m = 0.5w
+    and 1.5w with a central difference at dm = 1e-5 (round-off, so the exact
+    figure changes from machine to machine); anything at 1e-3 or larger is a bug, not truncation error.
     """
     from .observables import chiral_condensate
     from .schwinger import ground_state

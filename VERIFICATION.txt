@@ -1,15 +1,15 @@
 VERIFICATION LOG
-schwinger-n4  |  generated 2026-11-18 19:13 UTC  |  commit 5136621
+schwinger-n4  |  generated 2026-12-05 04:01 UTC  |  commit 5fbf055
 python 3.11.7  numpy 2.4.6  scipy 1.17.1  qiskit 2.5.2  qiskit-aer 0.17.2  matplotlib 3.11.1
 
 ############ TEST SUITE ############
 ........................................................................ [ 87%]
 ................................................................         [100%]
-496 passed in 13.68s
+496 passed in 13.51s
 
 ############ scripts/01_tfim_phase_transition.py ############
 wrote figures/01_tfim.png
-worst residual across all N and h/J: 2.665e-14
+worst residual across all N and h/J: 3.197e-14
 
 ############ scripts/02_jw_verification.py ############
 ==================================================================
@@ -26,11 +26,11 @@ HOPPING SIGN, checked numerically
 ==================================================================
   plain string gives minus sign            residual 0.000e+00
   alternating string gives plus sign       residual 0.000e+00
-  spectra agree                            residual 1.110e-15
+  spectra agree                            residual 4.441e-16
   The plain Z string gives a minus sign and the alternating (-Z) string
   removes it. The spectra are identical, so the sign is a relabelling.
 
-  periodic TFIM, N = 6, full spectrum: parity-sector formula residual 1.8e-14; naive formula 1.90
+  periodic TFIM, N = 6, full spectrum: parity-sector formula residual 1.4e-14; naive formula 1.90
 
 wrote figures/02_jordan_wigner.png
 
@@ -85,7 +85,7 @@ VERIFICATION (residuals, not pass/fail flags)
   [H, Q] = 0                             : 0.000e+00
   strong coupling E0 = -mN/2 (w = 0)     : 0.000e+00
   free fermion limit, all 16 levels      : 8.882e-16
-  Hellmann-Feynman on the condensate     : 3.150e-11
+  Hellmann-Feynman on the condensate     : 1.554e-11
 
   charge sectors present: [-2, -1, 0, 1, 2]
 
@@ -95,12 +95,12 @@ wrote figures/03_schwinger_spectrum.png
 ==============================================================
 CONSERVATION CHECKS during evolution (these must not drift)
 ==============================================================
-  m/w = 0.0:  energy drift 1.25e-15   |Q| max 7.17e-34   Var(Q) max 7.17e-34   norm drift 1.11e-15
-  m/w = 0.5:  energy drift 1.78e-15   |Q| max 2.95e-34   Var(Q) max 2.95e-34   norm drift 8.88e-16
-  m/w = 1.0:  energy drift 2.66e-15   |Q| max 1.57e-35   Var(Q) max 1.57e-35   norm drift 8.88e-16
+  m/w = 0.0:  energy drift 1.98e-15   |Q| max 7.17e-34   Var(Q) max 7.17e-34   norm drift 7.77e-16
+  m/w = 0.5:  energy drift 1.78e-15   |Q| max 2.95e-34   Var(Q) max 2.95e-34   norm drift 9.99e-16
+  m/w = 1.0:  energy drift 3.11e-15   |Q| max 1.57e-35   Var(Q) max 1.57e-35   norm drift 1.11e-15
   m/w = 2.0:  energy drift 5.33e-15   |Q| max 3.84e-35   Var(Q) max 3.84e-35   norm drift 1.11e-15
 
-  CP check: max |<L_1> - <L_3>| over the evolution = 7.216e-16
+  CP check: max |<L_1> - <L_3>| over the evolution = 7.772e-16
 
 wrote figures/04_pair_production.png
 
@@ -214,8 +214,8 @@ wrote figures/06_noise_threshold.png
 ======================================================================
 A. SKQD VALIDATION (residuals)
 ======================================================================
-  full neutral sector vs exact diagonalisation, energy    : 4.4e-16
-  full neutral sector vs exact, 1 - |overlap|              : 2.2e-16
+  full neutral sector vs exact diagonalisation, energy    : 0.0e+00
+  full neutral sector vs exact, 1 - |overlap|              : 4.4e-16
   smallest E(S) - E0 over the 62 proper subspaces (> 0)    : 3.2e-03
   exact expected bias at 15 shots                          : 1.0202e-03
   Monte Carlo (20000 runs)                                 : 1.0023e-03 +/- 4.0e-05
@@ -224,8 +224,8 @@ A. SKQD VALIDATION (residuals)
 B. GROUND-STATE WEIGHT OF EACH NEUTRAL BITSTRING (m/w = 0.5, J = w)
 ======================================================================
   |0101>   0.70832
-  |1001>   0.09969
   |0110>   0.09969
+  |1001>   0.09969
   |0011>   0.07489
   |1010>   0.01676
   |1100>   0.00065
@@ -275,12 +275,12 @@ HAMILTONIAN
   three constructions: fermionic form through Jordan-Wigner vs spin form         0.0e+00
   strong coupling, w = 0: E0 vs -mN/2                                            0.0e+00
   free fermions, m = J = 0: all 16 levels vs subset sums of 2w cos(k pi/5)       8.9e-16
-  Hellmann-Feynman: condensate from the state vs N^-1 dE0/dm (dm = 1e-5)         4.4e-12
+  Hellmann-Feynman: condensate from the state vs N^-1 dE0/dm (dm = 1e-5)         1.6e-11
   Gauss's law as an operator identity                                            0.0e+00
   [H, Q], largest element                                                        0.0e+00
   [CP, H] inside Q = 0 (largest element on the full space, which must not vanish) 0.0e+00 (5)
   CP maps as operators: rho_n -> -rho_(N+1-n); L_n -> L_(N-n) - Q                0.0e+00; 0.0e+00
-  transverse-field Ising warm-up: full 2^N spectrum, N = 2, 4, 6, 8, 51 field values 2.7e-14
+  transverse-field Ising warm-up: full 2^N spectrum, N = 2, 4, 6, 8, 51 field values 3.2e-14
 CIRCUITS
   Qiskit SparsePauliOp from the Pauli labels vs NumPy matrix                     0.0e+00
   circuit state vs exp(-iHt)|vac>, t = 2, 4000 second-order steps                7.3e-08
@@ -297,17 +297,17 @@ NOISE
   logical-frame dephasing, p = 0.01, 0.05: Var(Q); A_CP (smallest shift of nu it causes) 9.3e-34; 6.7e-16 (0.120)
   fully depolarising CX (eps2 = 3/4): max |p_b - 1/16|, |Var(Q) - N/4|           0.0e+00, 0.0e+00
 STATISTICS, BUDGET AND GROUND STATE
-  scatter of 400 runs / quoted standard error, nu and Var(Q), 256 and 2048 shots 0.97 to 1.01
+  scatter of 400 runs / quoted standard error, nu and Var(Q), 256 and 2048 shots 0.97 to 1.02
   budget closes: mean squared error of 600 runs / (b^2 + sigma^2), 500 shots     0.999
-  threshold prediction on data that obey the global model: max |D_pred - D_true| 1.7e-16
-  SKQD on the whole neutral sector vs exact ground energy                        4.4e-16
+  threshold prediction on data that obey the global model: max |D_pred - D_true| 1.1e-16
+  SKQD on the whole neutral sector vs exact ground energy                        0.0e+00
   smallest E(S) - E0 over the 62 proper neutral subspaces (must be positive)     3.2e-03
   SKQD mean bias, 15 shots per step: exact formula vs 20000 simulated runs       1.0202e-03 vs 1.0023e-03 +/- 4.0e-05
 THRESHOLD SIGNAL
   largest D - D(noiseless), 4 channels, dt = 0.1, 0.2, 0.3 (must be < 0); lowest D -2.1e-04; -0.12
 ENERGY AFTER THE QUENCH FROM THE BARE VACUUM
   |H_mass + H_hop + H_el - H|                                                    0.0e+00
-  t = 0.0 : <H_mass>, <H_hop>, <H_el>, <H>                                       -1.000, +0.000, +0.000, -1.000
+  t = 0.0 : <H_mass>, <H_hop>, <H_el>, <H>                                       -1.000, -0.000, +0.000, -1.000
   t = 0.89: <H_mass>, <H_hop>, <H_el>, <H>                                       -0.074, -1.896, +0.970, -1.000
   t = 1.76: <H_mass>, <H_hop>, <H_el>, <H>                                       -0.733, -0.707, +0.440, -1.000
   largest drift of <H> over t in [0, 12], m/w = 0, 0.5, 1, 2                     5.3e-15
@@ -372,8 +372,8 @@ energies in units of w at m = 0.5 w, J = w; every assert passed
 first peak  nu = 0.463 at t = 0.89   (thesis: 0.463 at 0.89)
 first trough nu = 0.133 at t = 1.76   (thesis: 0.133 at 1.76)
 energy change at t = 0.89: mass +0.93, field +0.97, hopping -1.90   (thesis: mass +0.93, field +0.97, hopping -1.90)
-total energy drift over the animation: 1.1e-15
-wrote figures/readme/pairs_from_empty_space.gif  (111 frames, 1.72 MB)
+total energy drift over the animation: 1.2e-15
+wrote figures/readme/pairs_from_empty_space.gif  (111 frames, 1.71 MB)
 trough circuit: 576 CX   (thesis: 576)
 noiseless dip D = 0.332
 threshold from this grid: eps* = 3.31e-03   (thesis: 3.3e-3 at 1000 shots)

@@ -37,3 +37,8 @@
 \newcommand{\Lop}[1]{\hat{L}_{#1}}
 \newcommand{\Hop}{\hat{H}}
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+% apsrev4-2 writes arXiv-only entries with a line break before \BibitemShut,
+% which LaTeX turns into a space before the closing full stop (" ."). Defining
+% the macro here, before the .bbl's \providecommand, adds an \unskip.
+\renewcommand\BibitemShut[1]{\unskip\csname bibitem#1\endcsname}
